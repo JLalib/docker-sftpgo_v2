@@ -1,0 +1,17 @@
+services:
+  sftpgo:
+    image: drakkan/sftpgo:latest
+    container_name: sftpgo
+    restart: unless-stopped
+    ports:
+      - "8080:8080"   # WebAdmin (http://localhost:8080)
+      - "2022:2022"   # SFTP
+      - "2121:2121"   # FTP (opcional)
+      - "80:80"       # WebDAV HTTP (opcional)
+    volumes:
+      - sftpgo-data:/srv/sftpgo    # Configuración (usuarios, reglas)
+      - sftpgo-home:/var/lib/sftpgo # Home de usuarios
+
+volumes:
+  sftpgo-data:
+  sftpgo-home:
